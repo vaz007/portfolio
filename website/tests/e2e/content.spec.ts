@@ -149,3 +149,22 @@ test('serves a favicon and a social sharing image', async ({ page, request }) =>
     expect(response.headers()['content-type'], selector).toMatch(/^image\//);
   }
 });
+
+test('opens other sites in a new tab, so an embedded preview cannot block them', async ({ page }) => {
+  for (const path of ['/', '/work/indylaw']) {
+    await page.goto(path);
+    const links = page.locator('a[href^="http"]');
+    for (const link of await links.all()) {
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', /noopener/);
+    }
+    expect(await links.count(), path).toBeGreaterThan(0);
+  }
+});
+
+test('shows the portrait', async ({ page }) => {
+  await page.goto('/');
+  const portrait = page.getByRole('img', { name: 'Portrait of Ankur Vazirani' });
+  await portrait.scrollIntoViewIfNeeded();
+  await expect.poll(() => portrait.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+});

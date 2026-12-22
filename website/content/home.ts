@@ -16,7 +16,7 @@ export const hero = {
 };
 
 export const about = {
-  portrait: 'Portrait to come',
+  portrait: { src: '/images/portrait.jpg', alt: 'Portrait of Ankur Vazirani' },
   statement: 'I’m an engineer who works where intelligence, infrastructure and product meet.',
   story: [
     'My career began in Australia, building enterprise IoT applications and distributed networking systems. I moved into platform engineering, leading large cloud migrations, reducing infrastructure costs and building reliable foundations for engineering teams.',

@@ -13,7 +13,6 @@ export const register: readonly ContentItem[] = [
   ...items(
     'pending',
     [
-      ['asset.portrait', 'Portrait, 4:5, at least 1400x1750'],
       ['asset.travel', 'Travel photograph, 6:5, at least 1600 wide'],
       ['site.domain', 'Custom domain, set as NEXT_PUBLIC_SITE_URL'],
       ['asset.resume', 'Public-safe résumé PDF'],

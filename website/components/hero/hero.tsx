@@ -1,3 +1,4 @@
+import { external } from '@/lib/content/external';
 import { hero } from '@/content/home';
 import { profile } from '@/content/profile';
 import { HeroModel } from './hero-model';
@@ -56,11 +57,11 @@ export function Hero() {
           </a>
         </div>
         <div className="pointer-events-auto flex flex-wrap gap-x-7 gap-y-2 text-[15px]">
-          <a className="ln" href={profile.linkedin}>
+          <a className="ln" href={profile.linkedin} {...external(profile.linkedin)}>
             LinkedIn
           </a>
           {profile.github && (
-            <a className="ln" href={profile.github}>
+            <a className="ln" href={profile.github} {...external(profile.github)}>
               GitHub
             </a>
           )}

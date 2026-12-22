@@ -16,6 +16,12 @@ const sectionIds = ['top', 'about', 'work', 'journey', 'expertise', 'notes', 'be
 
 const box = async (page: Page, selector: string) => (await page.locator(selector).boundingBox())!;
 
+/** Safari reaches links with Option+Tab; a plain Tab skips them unless the user changes a setting. */
+let tab = 'Tab';
+test.beforeEach(({ browserName }) => {
+  tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
@@ -44,7 +50,7 @@ test.describe('without JavaScript', () => {
 
 test('offers a skip link as the first stop', async ({ page }) => {
   await page.goto('/');
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(tab);
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
 });
 
@@ -75,8 +81,9 @@ test.describe('mobile menu', () => {
 
   test('closes on Escape and returns focus to the button', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'Menu' }).click();
-    await page.keyboard.press('Tab');
+    await page.getByRole('button', { name: 'Menu' }).focus();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press(tab);
     await page.keyboard.press('Escape');
     await expect(page.getByRole('button', { name: 'Menu' })).toBeFocused();
     await expect(page.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-expanded', 'false');

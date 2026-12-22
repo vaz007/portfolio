@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ViewTransition } from 'react';
+import { external } from '@/lib/content/external';
 import { ArchitectureDiagram } from '@/components/case-study/architecture-diagram';
 import { RankFusion } from '@/components/case-study/rank-fusion';
 import { PageBar } from '@/components/shell/page-bar';
@@ -59,10 +60,10 @@ export default function CaseStudyPage() {
               <dd>Indian legal professionals</dd>
               <dt className="text-slate-lit">See it</dt>
               <dd className="flex flex-wrap gap-x-[22px] gap-y-1.5">
-                <a className="ln" href={indylaw.siteUrl}>
+                <a className="ln" href={indylaw.siteUrl} {...external(indylaw.siteUrl)}>
                   indylaw.in
                 </a>
-                <a className="ln" href={indylaw.demoUrl}>
+                <a className="ln" href={indylaw.demoUrl} {...external(indylaw.demoUrl)}>
                   Demo film
                 </a>
               </dd>
@@ -73,7 +74,7 @@ export default function CaseStudyPage() {
             alt="IndyLaw research desk: an answer on the left, the judgment it cites on the right"
             width={1306}
             height={724}
-            sizes="88vw"
+            unoptimized
             priority
             className="rounded-screen-large relative z-2 mt-16 -mb-55 ml-auto h-auto w-[88%]"
           />
@@ -163,7 +164,7 @@ export default function CaseStudyPage() {
                 alt="IndyLaw canvas with three linked notes"
                 width={1306}
                 height={724}
-                sizes="(min-width: 901px) 65vw, 100vw"
+                unoptimized
                 className="rounded-screen h-auto w-full"
               />
               <figcaption className="text-paper-dim mt-4">
@@ -176,7 +177,7 @@ export default function CaseStudyPage() {
                   src="/images/indylaw-drafting.png"
                   alt="IndyLaw drafting workspace"
                   fill
-                  sizes="(min-width: 901px) 35vw, 100vw"
+                  unoptimized
                   className="object-cover object-[54%_top]"
                 />
               </div>
@@ -190,7 +191,7 @@ export default function CaseStudyPage() {
                 alt="IndyLaw projects dashboard"
                 width={1306}
                 height={724}
-                sizes="(min-width: 640px) 66vw, 100vw"
+                unoptimized
                 className="rounded-screen h-auto w-full"
               />
               <figcaption className="text-paper-dim mt-4">

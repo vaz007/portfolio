@@ -3,6 +3,7 @@ import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRef, useState, ViewTransition, type KeyboardEvent } from 'react';
+import { external } from '@/lib/content/external';
 import { indylaw } from '@/content/home';
 
 /** Loaded only when its tab is opened. */
@@ -91,7 +92,7 @@ export function IndyLawShowcase() {
                 src={screen.src}
                 alt={screen.alt}
                 fill
-                sizes="(min-width: 1200px) 75vw, 100vw"
+                unoptimized
                 aria-hidden={index !== tab}
                 className={`ease-wipe object-cover object-left-top transition-[clip-path] duration-500 motion-reduce:transition-none ${
                   index <= tab ? '[clip-path:inset(0)]' : '[clip-path:inset(0_0_0_100%)]'
@@ -108,13 +109,13 @@ export function IndyLawShowcase() {
           <Link className="btn btn-solid max-tablet:flex-[1_1_100%] max-tablet:justify-center" href="/work/indylaw">
             Read the case study
           </Link>
-          <a className="btn gap-3" href={indylaw.demoUrl}>
+          <a className="btn gap-3" href={indylaw.demoUrl} {...external(indylaw.demoUrl)}>
             <svg aria-hidden="true" width="12" height="14" viewBox="0 0 12 14">
               <path d="M0 0L12 7L0 14Z" fill="currentColor" />
             </svg>
             Watch the demo
           </a>
-          <a className="ln ml-2.5" href={indylaw.siteUrl}>
+          <a className="ln ml-2.5" href={indylaw.siteUrl} {...external(indylaw.siteUrl)}>
             Visit indylaw.in
           </a>
         </div>

@@ -102,12 +102,13 @@ test('states the architecture connections in text', async ({ page }) => {
   await expect(connections.filter({ hasText: 'Workspace to LLM orchestration' })).toHaveCount(1);
 });
 
-test('keeps the focus ring inside the scrolling bar', async ({ page }) => {
+test('keeps the focus ring inside the scrolling bar', async ({ page, browserName }) => {
+  const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
   await page.goto('/notes');
   const link = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Home' });
   await link.focus();
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press(tab);
+  await page.keyboard.press(`Shift+${tab}`);
   await expect(link).toHaveCSS('outline-offset', '-2px');
 });
 

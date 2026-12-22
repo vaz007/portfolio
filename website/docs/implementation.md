@@ -66,7 +66,7 @@ Sticky bar, progress and section tracking, all homepage sections, the IndyLaw ca
 ## Known gaps
 
 - Test coverage was about 50% when last measured (Phase 2), below the 80% target.
-- Browser tests run in Chromium only. Automated axe checks do not establish WCAG compliance.
+- Browser tests run in Chromium, Firefox and WebKit. Automated axe checks do not establish WCAG compliance.
 - No performance measurement (LCP, INP, CLS) yet.
 - The pages with new content no longer match the handoff reference screenshots, which show the placeholder copy.
-- `components/motion-provider.tsx` is still mounted but no component uses Motion; remove it or use it.
+- IndyLaw screenshots are about 1300px wide and look soft on high-density screens; they need recapturing at 2600px.
