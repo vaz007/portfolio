@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+
+/* Approved design tokens. Values are frozen: see docs/01-design-tokens.md. */
+@theme {
+  /* breakpoints: tablet stack ends at 900, two-column hero is safe from 1200 */
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 640px;
+  --breakpoint-desktop: 901px;
+  --breakpoint-wide: 1200px;
+
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-ivory: #f1eee7;
+  --color-white: #ffffff;
+  --color-graphite: #171717;
+  --color-copper: #a87345;
+  --color-slate: #777b80;
+  /* text steps of copper and slate that pass 4.5:1 */
+  --color-copper-ink: #7a4e29;
+  --color-slate-ink: #5c6065;
+  --color-slate-quiet: #686c71;
+  --color-copper-lit: #d3a27a;
+  --color-copper-line: #c98e5d;
+  --color-on-copper: #111111;
+  --color-slate-lit: #a9acb0;
+  --color-slate-dim: #93979c;
+  --color-term-dim: #8b8f94;
+  --color-paper-dim: #c9c5bc;
+  /* surfaces and rules */
+  --color-panel: #202122;
+  --color-card: #232425;
+  --color-card-rule: #6a6e73;
+  --color-rule-dark: #45474a;
+  --color-rule-ivory: #c6c1b5;
+  --color-rule-white: #c9c9c6;
+  --color-slot-ivory: #d9d5cb;
+  --color-slot-white: #e4e1d9;
+  --color-drawing: #8a8e93;
+  --color-board-dark: #c6c1b5;
+  --color-board-hot: #d9ae88;
+  /* values the prototype used inline */
+  --color-slate-case: #55595e;
+  --color-slate-deep: #4b4e52;
+  --color-copper-shade: #8b5d36;
+
+  /* display sizes not covered by the starter */
+  --text-wordmark: clamp(5.25rem, 15vw, 13.5rem);
+  --text-wordmark--line-height: 0.84;
+  --text-wordmark--letter-spacing: -0.06em;
+  --text-contact: clamp(3.25rem, 7.2vw, 6.5rem);
+  --text-contact--line-height: 0.96;
+  --text-contact--letter-spacing: -0.055em;
+  --text-work-title: clamp(2.125rem, 3.6vw, 3.25rem);
+  --text-work-title-small: clamp(1.875rem, 2.8vw, 2.5rem);
+
+  --text-label: 0.9375rem;
+  --text-body: 1.0625rem;
+  --text-lead: 1.1875rem;
+  --text-masthead: 12vw;
+  --text-masthead--line-height: 1;
+  --text-masthead--letter-spacing: -0.055em;
+  --text-hero: clamp(2.375rem, 3.9vw, 3.5rem);
+  --text-hero--line-height: 1.04;
+  --text-hero--letter-spacing: -0.035em;
+  --text-section: clamp(3rem, 6.7vw, 6rem);
+  --text-section--line-height: 0.98;
+  --text-section--letter-spacing: -0.05em;
+  --text-subsection: clamp(2.75rem, 5vw, 4.5rem);
+  --text-subsection--line-height: 1;
+  --text-subsection--letter-spacing: -0.045em;
+  --text-statement: clamp(2rem, 3.2vw, 2.875rem);
+  --text-statement--line-height: 1.12;
+
+  --radius-*: initial;
+  --radius-control: 2px;
+  --radius-screen: 10px;
+  --radius-screen-large: 12px;
+
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-settle: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-wipe: cubic-bezier(0.65, 0, 0.2, 1);
+  --ease-camera: cubic-bezier(0.6, 0, 0.15, 1);
+  --ease-draw: cubic-bezier(0.3, 0.1, 0.2, 1);
+  --ease-route: cubic-bezier(0.5, 0, 0.2, 1);
+  --ease-packet: cubic-bezier(0.4, 0, 0.3, 1);
+}
+@theme inline {
+  --font-display: var(--font-space-grotesk);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-plex-mono);
+  --font-serif: var(--font-instrument-serif);
+}
+:root {
+  --gutter: clamp(20px, 3.34vw, 48px);
+  --bar-height: 56px;
+  --time-micro: 200ms;
+  --time-pin: 350ms;
+  --time-component: 500ms;
+  --time-screen: 550ms;
+  --time-passage: 600ms;
+  --time-section: 900ms;
+}
+@layer base {
+  html { background: var(--color-ivory); color: var(--color-graphite); }
+  body { font-family: var(--font-sans); font-size: var(--text-body); line-height: 1.6; }
+  section, footer { scroll-margin-top: var(--bar-height); }
+  :focus-visible { outline: 2px solid var(--color-copper); outline-offset: 4px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+}
+@utility gutter { padding-inline: var(--gutter); }
