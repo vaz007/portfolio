@@ -10,7 +10,7 @@ export type ArchNode = {
   does: string;
   why: string;
   tradeOff: string;
-  /** unverified: show as a placeholder until Ankur confirms */ confirm: string;
+  /** what the historical system used; empty when not recorded */ confirm: string;
 };
 export type Segment = {
   id: number;
@@ -37,7 +37,7 @@ export const nodes: ArchNode[] = [
     why: 'Research is only useful if it survives the trip into an argument, so reading and drafting share one data model.',
     tradeOff:
       'A broad surface to build and keep coherent, in exchange for never losing context between tools.',
-    confirm: '[Confirm: front-end stack]',
+    confirm: '',
   },
   {
     id: 'orch',
@@ -49,7 +49,7 @@ export const nodes: ArchNode[] = [
     does: 'Reads the question, decides how much work it deserves, and runs the steps in order with limits on time and cost.',
     why: 'One large prompt is hard to debug. Separate steps can be traced, tested and replaced one at a time.',
     tradeOff: 'More moving parts and a little more latency than a single call.',
-    confirm: '[Confirm: framework or custom, and model routing]',
+    confirm: 'Models were orchestrated behind a FastAPI service.',
   },
   {
     id: 'key',
@@ -61,7 +61,7 @@ export const nodes: ArchNode[] = [
     does: 'Finds exact language: section numbers, party names, citations, terms of art.',
     why: 'In law, near enough is often a different provision. Exact matching protects against that.',
     tradeOff: 'Misses authorities that make the same point in other words.',
-    confirm: '[Confirm: search engine and analyser]',
+    confirm: 'PostgreSQL full-text search with tsvector.',
   },
   {
     id: 'sem',
@@ -73,7 +73,7 @@ export const nodes: ArchNode[] = [
     does: 'Finds passages close in meaning, even when they share no words with the question.',
     why: 'Facts and principles are phrased differently across courts and decades.',
     tradeOff: 'Can return something plausible but legally off-point, which is why it never works alone here.',
-    confirm: '[Confirm: vector store and index type]',
+    confirm: 'pgvector with an HNSW index.',
   },
   {
     id: 'rank',
@@ -85,7 +85,7 @@ export const nodes: ArchNode[] = [
     does: 'Reads the question against each shortlisted passage and reorders them.',
     why: 'Retrieval is tuned to miss nothing. Reranking is tuned to put the right thing first.',
     tradeOff: 'Slower per passage, so it only sees a short list.',
-    confirm: '[Confirm: reranking model and list size]',
+    confirm: 'BAAI BGE reranker.',
   },
   {
     id: 'llm',
@@ -98,7 +98,7 @@ export const nodes: ArchNode[] = [
     why: 'Models are strong at organising evidence and unreliable as a source of it. The design uses them only for the first.',
     tradeOff:
       'Dependence on model providers, managed by keeping prompts and evaluation independent of any one of them.',
-    confirm: '[Confirm: models in use]',
+    confirm: '',
   },
   {
     id: 'cite',
@@ -110,7 +110,7 @@ export const nodes: ArchNode[] = [
     does: 'Ties the statements in an answer to retrieved passages and shows the judgment alongside.',
     why: 'An advocate signs what goes to court. If a claim can’t be checked in a click, it can’t be used.',
     tradeOff: 'Some answers get shorter, and some questions get “not found”.',
-    confirm: '[Confirm: verification method and fallback]',
+    confirm: 'Citations point to the supporting paragraph.',
   },
   {
     id: 'ing',
@@ -122,7 +122,7 @@ export const nodes: ArchNode[] = [
     does: 'Brings in judgments and circulars from courts, tribunals and regulators, then cleans and structures them.',
     why: 'Court documents vary in layout and quality. Everything downstream inherits whatever goes wrong here.',
     tradeOff: 'Unseen work that has to be done first and maintained forever.',
-    confirm: '[Confirm: sources, schedule and parsing approach]',
+    confirm: 'Documents are parsed, chunked and embedded.',
   },
   {
     id: 'emb',
@@ -135,7 +135,7 @@ export const nodes: ArchNode[] = [
     why: 'It is what lets a plain-language question reach a judgment written in formal prose.',
     tradeOff:
       'Changing the model means re-embedding the whole corpus, so it is a decision to version carefully.',
-    confirm: '[Confirm: embedding model and dimensions]',
+    confirm: 'Qwen 0.6B embedding model, 1024 dimensions.',
   },
   {
     id: 'idx',
@@ -147,7 +147,7 @@ export const nodes: ArchNode[] = [
     does: 'Holds text, vectors and metadata such as court, bench and date.',
     why: 'Keeping them together means both kinds of search filter the same way and agree on what exists.',
     tradeOff: 'Text and vectors have different storage needs, so sizing takes more care.',
-    confirm: '[Confirm: storage design]',
+    confirm: 'PostgreSQL 16, pgvector and HNSW.',
   },
   {
     id: 'inf',
@@ -159,7 +159,7 @@ export const nodes: ArchNode[] = [
     does: 'Runs ingestion, interactive queries and model calls as separate workloads, with tracing across all three.',
     why: 'Bulk ingestion should never slow down a lawyer waiting for an answer.',
     tradeOff: 'More to operate than a single service, justified once the workloads start competing.',
-    confirm: '[Confirm: cloud, queues, caching, observability]',
+    confirm: 'Google Cloud, MinIO object storage and GPU inference on NVIDIA L4.',
   },
 ];
 export const segments: Segment[] = [

@@ -19,9 +19,8 @@ const pages = [
     path: '/notes',
     headings: [
       'Engineering notes',
-      'Running AI in production',
-      'Retrieval architecture for language that has to be exact',
-      'Lessons from building startups',
+      'Building a Legal RAG System Across Millions of Document Chunks',
+      'From Engineer to Technical Founder: Lessons from Building IndyLaw',
       'Working on something similar? Compare notes with me.',
     ],
   },
@@ -71,7 +70,7 @@ for (const { path, headings } of pages) {
 
 test('goes from the homepage to the case study and back with the browser', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Read the case study' }).click();
+  await page.getByRole('link', { name: 'Read the case study', exact: true }).click();
   await expect(page).toHaveURL(/\/work\/indylaw$/);
   await expect(page.getByRole('heading', { level: 1, name: 'IndyLaw' })).toBeVisible();
   await page.goBack();
@@ -90,10 +89,11 @@ test('marks the case study section being read', async ({ page }) => {
 
 test('links "Next project" to the project it names', async ({ page }) => {
   await page.goto('/work/indylaw');
-  await page.getByRole('link', { name: 'Platform engineering at Flexiloans' }).click();
-  await expect(page).toHaveURL(/\/#flexiloans$/);
-  await expect(page.locator('#flexiloans')).toContainText('Platform engineering at Flexiloans');
-  await expect(page.locator('#flexiloans')).toBeInViewport();
+  await page.getByRole('link', { name: 'Modernising cloud infrastructure at scale' }).click();
+  await expect(page).toHaveURL(/\/work\/flexiloans$/);
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Modernising cloud infrastructure at scale' }),
+  ).toBeVisible();
 });
 
 test('states the architecture connections in text', async ({ page }) => {

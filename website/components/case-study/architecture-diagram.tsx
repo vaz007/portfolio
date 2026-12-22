@@ -1,19 +1,53 @@
-import { defaultNode, host, labels, nodes, segments, type ArchNode } from '@/content/architecture';
-import { Placeholder } from '@/components/ui/placeholder';
+'use client';
+import { useEffect, useState } from 'react';
+import {
+  defaultNode,
+  host,
+  labels,
+  nodes,
+  pulses,
+  questionPath,
+  questionStepMs,
+  segments,
+  type NodeId,
+} from '@/content/architecture';
 
 const card =
   'font-display flex items-center justify-center rounded-control border px-3 py-2 text-center font-medium leading-[1.2]';
-const tone = (node: ArchNode) =>
-  node.id === defaultNode ? 'bg-copper border-copper text-on-copper' : 'bg-card border-card-rule text-ivory';
+const tone = (on: boolean) =>
+  on ? 'bg-copper border-copper text-on-copper' : 'bg-card border-card-rule text-ivory hover:border-copper-lit';
 
-/** Static diagram with the default component explained. Selection and "Follow a question" arrive in Phase 4. */
 export function ArchitectureDiagram() {
-  const selected = nodes.find((node) => node.id === defaultNode)!;
+  const [chosen, setChosen] = useState<NodeId>(defaultNode);
+  /** Position along the question's path, or null when not following one. */
+  const [step, setStep] = useState<number | null>(null);
+  const playing = step !== null;
 
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setInterval(() => {
+      // Waits, rather than advances, while the tab is in the background.
+      if (document.hidden) return;
+      setStep((current) => (current === null || current >= questionPath.length - 1 ? null : current + 1));
+    }, questionStepMs);
+    return () => clearInterval(timer);
+  }, [playing]);
+
+  const lit: NodeId[] = playing ? questionPath[step]! : [chosen];
+  const selected = nodes.find((node) => node.id === lit[0])!;
+  const live = new Set(lit.flatMap((id) => pulses[id] ?? []));
+  const pick = (id: NodeId) => {
+    setStep(null);
+    setChosen(id);
+  };
   const connections = [...new Set(segments.map((segment) => segment.label))];
 
   return (
     <>
+      <button type="button" className="btn mb-6" onClick={() => setStep(playing ? null : 0)}>
+        {playing ? 'Stop' : 'Follow a question'}
+      </button>
+
       <ul aria-label="Connections" className="sr-only">
         {connections.map((connection) => (
           <li key={connection}>{connection}</li>
@@ -39,12 +73,13 @@ export function ArchitectureDiagram() {
             </defs>
             {segments.map((segment) => (
               <line
-                key={segment.id}
+                key={`${segment.id}-${live.has(segment.id)}`}
+                pathLength={1}
                 x1={segment.from[0]}
                 y1={segment.from[1]}
                 x2={segment.to[0]}
                 y2={segment.to[1]}
-                className="stroke-copper-line"
+                className={`stroke-copper-line ${playing && live.has(segment.id) ? 'draw' : ''}`}
                 strokeWidth="2"
                 strokeLinecap="round"
                 markerEnd={segment.head ? 'url(#arrow)' : undefined}
@@ -61,13 +96,16 @@ export function ArchitectureDiagram() {
             </div>
           ))}
           {nodes.map((node) => (
-            <div
+            <button
               key={node.id}
-              className={`${card} ${tone(node)} absolute text-[17px]`}
+              type="button"
+              aria-pressed={lit.includes(node.id)}
+              onClick={() => pick(node.id)}
+              className={`${card} ${tone(lit.includes(node.id))} absolute cursor-pointer text-[17px]`}
               style={{ left: node.x, top: node.y, width: node.w, height: host.cardH }}
             >
               {node.cardLabel}
-            </div>
+            </button>
           ))}
         </div>
       </div>
@@ -77,13 +115,20 @@ export function ArchitectureDiagram() {
         className="desktop:hidden grid grid-cols-[repeat(auto-fit,minmax(min(150px,100%),1fr))] gap-2.5"
       >
         {nodes.map((node) => (
-          <li key={node.id} className={`${card} ${tone(node)} min-h-14 text-[16px]`}>
-            {node.cardLabel}
+          <li key={node.id}>
+            <button
+              type="button"
+              aria-pressed={lit.includes(node.id)}
+              onClick={() => pick(node.id)}
+              className={`${card} ${tone(lit.includes(node.id))} min-h-14 w-full cursor-pointer text-[16px]`}
+            >
+              {node.cardLabel}
+            </button>
           </li>
         ))}
       </ol>
 
-      <div className="border-ivory mt-11 flex flex-wrap gap-x-16 gap-y-8 border-t pt-8">
+      <div aria-live="polite" className="border-ivory mt-11 flex flex-wrap gap-x-16 gap-y-8 border-t pt-8">
         <h3 className="font-display flex-[1_1_300px] text-[44px] leading-[1.04] font-medium tracking-[-0.035em]">
           {selected.name}
         </h3>
@@ -98,10 +143,8 @@ export function ArchitectureDiagram() {
             <div key={title}>
               <b className="text-copper-lit font-medium">{title}</b>
               <p className="mt-2">{body}</p>
-              {title === 'The trade-off' && (
-                <p className="mt-3">
-                  <Placeholder>{selected.confirm}</Placeholder>
-                </p>
+              {title === 'The trade-off' && selected.confirm && (
+                <p className="text-paper-dim mt-3 text-[15px]">Historically: {selected.confirm}</p>
               )}
             </div>
           ))}

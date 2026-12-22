@@ -1,5 +1,5 @@
 import { hero } from '@/content/home';
-import { Placeholder } from '@/components/ui/placeholder';
+import { profile } from '@/content/profile';
 import { HeroModel } from './hero-model';
 
 const words = ['Ankur', 'Vazirani'];
@@ -46,21 +46,27 @@ export function Hero() {
           <a className="btn btn-solid max-tablet:flex-[1_1_100%] max-tablet:justify-center" href="#work">
             Explore my work
           </a>
-          <a className="btn max-tablet:flex-1 max-tablet:justify-center max-tablet:px-2.5" href="#resume">
-            View résumé
-          </a>
+          {profile.resume && (
+            <a className="btn max-tablet:flex-1 max-tablet:justify-center max-tablet:px-2.5" href={profile.resume}>
+              View résumé
+            </a>
+          )}
           <a className="btn max-tablet:flex-1 max-tablet:justify-center max-tablet:px-2.5" href="#contact">
             Get in touch
           </a>
         </div>
         <div className="pointer-events-auto flex flex-wrap gap-x-7 gap-y-2 text-[15px]">
-          <a className="ln" href="#contact">
+          <a className="ln" href={profile.linkedin}>
             LinkedIn
           </a>
-          <a className="ln" href="#contact">
-            GitHub
+          {profile.github && (
+            <a className="ln" href={profile.github}>
+              GitHub
+            </a>
+          )}
+          <a className="ln" href={`mailto:${profile.email}`}>
+            Email
           </a>
-          <Placeholder>{hero.profilesNote}</Placeholder>
         </div>
       </div>
       <div

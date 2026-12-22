@@ -48,7 +48,10 @@ describe('parity with the approved prototype', () => {
   });
 
   it('places map pins identically', () => {
-    stops.forEach((s, i) => {
+    // The golden file is keyed by the prototype's order; the confirmed dates put Datafree above Adapt.
+    const prototypeOrder = ['moneycontrol', 'flexiloans', 'adapt', 'datafree', 'anu'];
+    stops.forEach((s) => {
+      const i = prototypeOrder.indexOf(s.id);
       const want = golden.map[String(i) as keyof typeof golden.map], cam = cameras[s.camera];
       expect(want.cam).toContain(`scale(${cam.scale})`);
       for (const id of ['mumbai', 'sydney', 'canberra'] as const) { const p = pinPosition(pins[id].x, pins[id].y, s.camera); expect([`${p.left.toFixed(2)}%`, `${p.top.toFixed(2)}%`]).toEqual(want[id]); }

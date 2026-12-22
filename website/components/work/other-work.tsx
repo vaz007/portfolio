@@ -1,5 +1,5 @@
 import { otherWork } from '@/content/home';
-import { WithPlaceholders } from '@/components/ui/placeholder';
+import Link from 'next/link';
 import { flow, tree } from '@/lib/work-art';
 
 /** Abstract on purpose: employer work is confidential, so these drawings carry no employer detail. */
@@ -9,7 +9,7 @@ export function OtherWork() {
   const { flexiloans, moneycontrol } = otherWork;
 
   return (
-    <section aria-label="Other work" className="gutter flex flex-wrap items-start gap-x-16 gap-y-18 py-20">
+    <section aria-label="Other work" className="gutter rise flex flex-wrap items-start gap-x-16 gap-y-18 py-20">
       <article id="flexiloans" className="min-w-0 flex-[1.55_1_480px] scroll-mt-14 max-tablet:basis-full">
         <svg role="img" aria-label={flexiloans.drawing} viewBox="0 0 800 440" className="block h-auto w-full bg-white">
           <path d={gate.rest} className="stroke-graphite fill-none" strokeWidth="1.1" />
@@ -20,8 +20,11 @@ export function OtherWork() {
           {flexiloans.title}
         </h3>
         <p className="mb-2.5 max-w-140">{flexiloans.meta}</p>
-        <p className="max-w-140">
-          <WithPlaceholders text={flexiloans.summary} />
+        <p className="max-w-140">{flexiloans.summary}</p>
+        <p className="mt-4 flex flex-wrap gap-x-7 gap-y-2">
+          <Link className="ln font-medium" href={flexiloans.href}>
+            Read the FlexiLoans case study
+          </Link>
         </p>
       </article>
 
@@ -39,8 +42,14 @@ export function OtherWork() {
           {moneycontrol.title}
         </h3>
         <p className="mb-2.5">{moneycontrol.meta}</p>
-        <p>
-          <WithPlaceholders text={moneycontrol.summary} />
+        <p>{moneycontrol.summary}</p>
+        <p className="mt-4 flex flex-wrap gap-x-7 gap-y-2">
+          <Link className="ln font-medium" href={moneycontrol.href}>
+            Read the Moneycontrol case study
+          </Link>
+          <Link className="ln" href="/work">
+            Selected engineering work
+          </Link>
         </p>
       </article>
     </section>

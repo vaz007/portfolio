@@ -36,17 +36,14 @@ Done:
 
 ## Phase 3: homepage and static layouts
 
-Done:
+Sticky bar, progress and section tracking, all homepage sections, the IndyLaw case study and the notes page. Compared with the reference screenshots by page and section height, not by pixel diff.
 
-- Sticky bar with progress and current section, skip link, popover menu on phones.
-- All homepage sections, the IndyLaw case study (`/work/indylaw`) and the notes page (`/notes`).
-- Text and links render without JavaScript.
+## Phase 4 and content integration
 
-Visual comparison (Chromium, reduced motion) was by page and section height, plus side-by-side screenshots of selected sections. It was not a pixel diff.
-
-These are static until Phase 4: showcase tabs, case study diagram selection and "Follow a question", ranking slider, skill selection and connectors, journey map selection and camera, goal replay, chess, racing line, note filtering, scroll entrances. Some copy already invites interaction ("Choose a role or a point on the map", "Select any component", "Choose any term"), so Phase 3 must not be published on its own.
-
-The notes page shows the sample article and draft markers in every build. The release gate blocks on both, and on `site.interactions` until Phase 4 is done.
+- Content comes from the owner's brief; sources, approvals and gaps are in `content-record.md`.
+- New routes: `/work`, `/work/{flexiloans,moneycontrol,datafree,adapt}`, sitemap and robots.
+- Interactions: showcase tabs and retrieval walkthrough, diagram selection, rank slider, skill connectors, map camera, chess, goal replay, racing lap, note filter, scroll entrances (CSS) and the homepage-to-case-study view transition.
+- `NEXT_PUBLIC_SITE_URL` must be set at build time, or the sitemap is empty and share links point to localhost.
 
 ## Decisions and deviations
 
@@ -61,11 +58,15 @@ The notes page shows the sample article and draft markers in every build. The re
 | Central content register instead of status fields inside each content file | Supplied content modules stay unchanged                                         |
 | Hero stacked from 901px to 1199px                                          | Approved decision 1                                                             |
 | Note subjects shown as a list, not buttons                                 | No control is offered until filtering works                                     |
+| Parity test looks map positions up by organisation, not list index         | Confirmed dates put Datafree above Adapt                                        |
+| Canberra pin is not a button in the wide map                               | It overlaps Sydney: fails WCAG target size                                      |
+| Entrances and the transition use CSS and React, not Motion                 | Simpler; content is never hidden without JavaScript                             |
 | `domMax` kept for Motion                                                   | Revisit with the page transition in Phase 4                                     |
 
 ## Known gaps
 
 - Test coverage was about 50% when last measured (Phase 2), below the 80% target.
-- The case study and notes browser tests were written alongside the pages and were never seen to fail.
 - Browser tests run in Chromium only. Automated axe checks do not establish WCAG compliance.
-- No performance measurement yet.
+- No performance measurement (LCP, INP, CLS) yet.
+- The pages with new content no longer match the handoff reference screenshots, which show the placeholder copy.
+- `components/motion-provider.tsx` is still mounted but no component uses Motion; remove it or use it.

@@ -2,3 +2,8 @@ node_modules
 .next
 next-env.d.ts
 *.tsbuildinfo
+
+# private: never publish
+tests/withheld.local.txt
+docs/content-record.md
+docs/article-outlines.md

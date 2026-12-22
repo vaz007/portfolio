@@ -2,10 +2,10 @@ import { expect, test, type Page } from '@playwright/test';
 
 const headings = [
   'I build intelligent systems that solve real-world problems.',
-  /I lead engineering teams/,
+  /I’m an engineer who works/,
   'IndyLaw',
-  'Platform engineering at Flexiloans',
-  'Engineering leadership at Moneycontrol',
+  'Platform engineering at FlexiLoans',
+  'AI engineering at Moneycontrol',
   'From Canberra to Mumbai',
   'How it connects',
   'Engineering notes',
@@ -23,17 +23,22 @@ test.describe('without JavaScript', () => {
     await page.goto('/');
     for (const id of sectionIds) await expect(page.locator(`#${id}`)).toHaveCount(1);
     for (const name of headings) await expect(page.getByRole('heading', { name })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Read the case study' })).toHaveAttribute('href', '/work/indylaw');
+    await expect(page.getByRole('link', { name: 'Read the case study', exact: true })).toHaveAttribute(
+      'href',
+      '/work/indylaw',
+    );
     await expect(page.getByRole('link', { name: 'See the drafts' })).toHaveAttribute('href', '/notes');
     await expect(page.getByRole('link', { name: 'Explore my work' })).toHaveAttribute('href', '#work');
   });
 
   test('opens a timeline role with the native disclosure', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByText('[What the team was asked to fix]')).toBeVisible();
-    await page.locator('summary', { hasText: 'Flexiloans' }).click();
-    await expect(page.getByText('[The platform you inherited]')).toBeVisible();
-    await expect(page.getByText('[What the team was asked to fix]')).toBeHidden();
+    await expect(page.getByText('Make complex financial information easier to discover and understand.')).toBeVisible();
+    await page.locator('summary', { hasText: 'FlexiLoans' }).click();
+    await expect(
+      page.getByText('Modernise cloud infrastructure while bringing cost, recovery time and delivery friction down.'),
+    ).toBeVisible();
+    await expect(page.getByText('Make complex financial information easier to discover and understand.')).toBeHidden();
   });
 });
 

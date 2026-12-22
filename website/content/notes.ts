@@ -1,33 +1,16 @@
-/** Drafts listed on the notes page, verbatim from the prototype. None is written yet. */
-export const drafts = [
-  {
-    title: 'Running AI in production',
-    summary: 'What changes once a model has real users: tracing, evaluation, fallbacks and cost.',
-  },
-  {
-    title: 'Retrieval architecture for language that has to be exact',
-    summary: 'Combining keyword and semantic search when a near match can be the wrong law.',
-  },
-  {
-    title: 'Distributed systems, after the diagram',
-    summary: 'Queues, caches and events, and the failure modes the boxes and arrows leave out.',
-  },
-  {
-    title: 'Leading engineers while still writing code',
-    summary: 'Where hands-on work helps a team, and where it gets in the way.',
-  },
-  {
-    title: 'Lessons from building startups',
-    summary: 'Choosing what not to build, and other decisions that don’t show up in a commit log.',
-  },
+/** Planned pieces. None is written yet; outlines are kept privately in docs/article-outlines.md. */
+export const topics = ['Everything', 'AI and retrieval', 'Distributed systems', 'Leadership and startups'] as const;
+export type Topic = (typeof topics)[number];
+
+export const drafts: { title: string; topic: Topic }[] = [
+  { title: 'Building a Legal RAG System Across Millions of Document Chunks', topic: 'AI and retrieval' },
+  { title: 'When Vector Search Is Not Enough: Hybrid Retrieval and Reranking', topic: 'AI and retrieval' },
+  { title: 'From ECS to EKS: Lessons from Migrating 108+ Services', topic: 'Distributed systems' },
+  { title: 'Reducing AWS Infrastructure Costs by 33%', topic: 'Distributed systems' },
+  { title: 'Engineering a Reverse Proxy with Apache Traffic Server and Lua', topic: 'Distributed systems' },
+  { title: 'Transactional Outbox: Designing Reliable Event-Driven Systems', topic: 'Distributed systems' },
+  { title: 'Building Model-Agnostic Agent Harnesses', topic: 'AI and retrieval' },
+  { title: 'Natural Language to SQL: Safety, Validation and Structured Outputs', topic: 'AI and retrieval' },
+  { title: 'Designing Multi-Region Disaster Recovery on AWS', topic: 'Distributed systems' },
+  { title: 'From Engineer to Technical Founder: Lessons from Building IndyLaw', topic: 'Leadership and startups' },
 ];
-
-export const draftNote = 'Draft [working title, target date]';
-export const topics = ['Everything', 'AI and retrieval', 'Distributed systems', 'Leadership and startups'];
-
-export const fusionSample = `def fuse(rankings, k=60):
-    scores = {}
-    for ranking in rankings:
-        for rank, doc in enumerate(ranking, start=1):
-            scores[doc] = scores.get(doc, 0) + 1 / (k + rank)
-    return sorted(scores, key=scores.get, reverse=True)`;

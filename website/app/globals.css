@@ -178,3 +178,18 @@
   .up { animation: none; }
   .btn, .ln, .nv::after { transition: none; }
 }
+
+/* Scroll entrances: an offset only, so nothing is ever hidden, and no script is involved. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise > * { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
+  /* The selected map route draws itself. */
+  .draw { stroke-dasharray: 1; animation: draw 0.9s cubic-bezier(0.5, 0, 0.2, 1) both; }
+}
+@keyframes rise { from { translate: 0 32px; } }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

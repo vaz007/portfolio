@@ -4,13 +4,18 @@ export function About() {
   return (
     <section
       id="about"
-      className="gutter grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] items-end gap-x-20 gap-y-14 pt-19 pb-23 max-tablet:gap-y-11 max-tablet:pt-18 max-tablet:pb-20"
+      className="gutter rise grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] items-end gap-x-20 gap-y-14 pt-19 pb-23 max-tablet:gap-y-11 max-tablet:pt-18 max-tablet:pb-20"
     >
       <div className="bg-slot-ivory text-slate-deep flex aspect-4/5 w-[74%] items-end p-5 text-[14px] grayscale max-tablet:w-[82%]">
         {about.portrait}
       </div>
       <div className="flex flex-col gap-[34px]">
         <h2 className="text-statement font-serif tracking-[-0.01em] text-pretty">{about.statement}</h2>
+        <div className="flex flex-col gap-4 text-[17px] leading-normal">
+          {about.story.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
         <div>
           {about.rows.map(([title, body]) => (
             <div

@@ -8,8 +8,9 @@ const captionTitle = 'font-display text-[24px] font-medium';
 
 export function Beyond() {
   return (
-    <section id="beyond" className="gutter bg-white pt-21 pb-22">
-      <h2 className="font-display text-section mb-11 font-medium">Beyond engineering</h2>
+    <section id="beyond" className="gutter rise bg-white pt-21 pb-22">
+      <h2 className="font-display text-section mb-6 font-medium">Beyond engineering</h2>
+      <p className="mb-11 max-w-200 font-serif text-[clamp(24px,2.4vw,34px)] leading-[1.2]">{beyond.intro}</p>
       <div className="flex flex-wrap items-start gap-x-10 gap-y-12">
         <figure className="min-w-0 flex-[1.5_1_500px] max-tablet:basis-full">
           <GoalDrawing />
@@ -40,7 +41,6 @@ export function Beyond() {
           </figcaption>
         </figure>
       </div>
-      <p className="mt-12 font-serif text-[clamp(30px,3.1vw,44px)] leading-[1.14]">{beyond.closing}</p>
     </section>
   );
 }

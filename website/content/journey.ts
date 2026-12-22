@@ -1,4 +1,4 @@
-/** Newest first, as displayed. Anything in [brackets] is a placeholder that Ankur must supply. */
+/** Newest first, as displayed. Source: the owner's brief of December 2026. */
 export type RouteId = 'mumbaiCanberra' | 'canberraSydney' | 'sydneyMumbai' | 'mumbaiSydney';
 export type PinId = 'mumbai' | 'sydney' | 'canberra';
 export type Stop = {
@@ -10,85 +10,90 @@ export type Stop = {
   camera: 'wide' | 'near';
   route: RouteId;
   activePins: PinId[];
-  facts: { problem: string; responsibility: string; leadership: string; impact: string } | null;
+  facts: { problem: string; responsibility: string; decisions: string; outcomes: string } | null;
+  href?: string;
   note?: string;
 };
 export const stops: Stop[] = [
   {
     id: 'moneycontrol',
     org: 'Moneycontrol, Network18',
-    title: 'Technical Lead',
+    title: 'Team Lead, Artificial Intelligence / Technical Lead',
     dates: 'Mar 2026 – Present',
     place: 'Mumbai, India',
     camera: 'wide',
     route: 'sydneyMumbai',
     activePins: ['mumbai'],
     facts: {
-      problem: '[What the team was asked to fix]',
-      responsibility: '[Systems and decisions you own]',
-      leadership: '[Team shape, mentoring, rituals]',
-      impact: '[What changed, in shareable terms]',
+      problem: 'Make complex financial information easier to discover and understand.',
+      responsibility: 'Architecture and hands-on ownership of the AI applications, and leading and mentoring engineers.',
+      decisions: 'A model-agnostic agent harness across Qwen, Gemini and GPT, and controlled natural-language access to stock data.',
+      outcomes: 'A finance GPT, an AI stock screener and multi-agent research loops.',
     },
+    href: '/work/moneycontrol',
   },
   {
     id: 'flexiloans',
-    org: 'Flexiloans',
-    title: 'Platform Engineering Lead',
-    dates: 'May 2023 – Feb 2026',
+    org: 'FlexiLoans',
+    title: 'Team Lead, Platform Engineering',
+    dates: 'Feb 2023 – Feb 2026',
     place: 'Mumbai, India',
     camera: 'wide',
     route: 'sydneyMumbai',
     activePins: ['mumbai'],
     facts: {
-      problem: '[The platform you inherited]',
-      responsibility: '[Cloud, delivery, reliability scope]',
-      leadership: '[Who you led, how you grew them]',
-      impact: '[What teams could do afterwards]',
+      problem: 'Modernise cloud infrastructure while bringing cost, recovery time and delivery friction down.',
+      responsibility: 'Cloud architecture, DevOps, reliability, security, developer experience and cost.',
+      decisions: 'EKS in place of ECS, Terraform modules, GitOps with ArgoCD and self-hosted observability.',
+      outcomes: 'Startup 40% faster; AWS spend from about $75k to $50k a month.',
     },
-  },
-  {
-    id: 'adapt',
-    org: 'Adapt Ideations',
-    title: '[Your title], Sydney [confirm city]',
-    dates: '[dates]',
-    place: 'Sydney, Australia',
-    camera: 'near',
-    route: 'canberraSydney',
-    activePins: ['sydney'],
-    facts: {
-      problem: '[What the product had to solve]',
-      responsibility: '[What you built and ran]',
-      leadership: '[Where you took the lead]',
-      impact: '[What shipped]',
-    },
+    href: '/work/flexiloans',
   },
   {
     id: 'datafree',
     org: 'Datafree',
-    title: '[Your title], Australia and remote',
-    dates: '[dates]',
+    title: 'Senior Full Stack Developer',
+    dates: 'Nov 2020 – Feb 2023',
     place: 'Sydney, and remote',
     camera: 'wide',
     route: 'mumbaiSydney',
     activePins: ['mumbai', 'sydney'],
     facts: {
-      problem: '[What the product had to solve]',
-      responsibility: '[What you built and ran]',
-      leadership: '[How you worked across time zones]',
-      impact: '[What shipped]',
+      problem: 'Move traffic reliably across distributed networks and see when it fails.',
+      responsibility: 'Distributed networking systems, proxy services, serverless APIs and their infrastructure.',
+      decisions: 'Apache Traffic Server with custom Lua plugins, HAProxy with Redis, and AWS Lambda services.',
+      outcomes: 'A monitoring system covering about 250 IP addresses.',
     },
+    href: '/work/datafree',
+  },
+  {
+    id: 'adapt',
+    org: 'Adapt Ideations',
+    title: 'Full Stack Developer',
+    dates: 'Jul 2018 – Nov 2020',
+    place: 'Sydney, Australia',
+    camera: 'near',
+    route: 'canberraSydney',
+    activePins: ['sydney'],
+    facts: {
+      problem: 'Show enterprises where their physical assets are.',
+      responsibility: 'Go and React APIs for device data, asset visibility and geofencing.',
+      decisions: 'Redis caching in front of device and location data.',
+      outcomes: 'API response times about 60% faster.',
+    },
+    href: '/work/adapt',
   },
   {
     id: 'anu',
     org: 'Australian National University',
     title: 'Master of Computing, Artificial Intelligence',
-    dates: '2019',
+    dates: '2018 – 2020',
     place: 'Canberra, Australia',
     camera: 'near',
     route: 'mumbaiCanberra',
     activePins: ['canberra'],
     facts: null,
-    note: '[Thesis, project or the idea from ANU that stayed with you]',
+    note: 'Artificial intelligence and computing.',
   },
 ];
 /** Equirectangular: x = (lon - 60) * 7, y = (38 - lat) * 7, viewBox 686 x 588. */
