@@ -59,4 +59,9 @@ describe('content register', () => {
   it('tracks facts that carry no visible marker on the page', () => {
     for (const id of ['verify.datafree-location', 'verify.flexiloans-location']) expect(byId.has(id), id).toBe(true);
   });
+
+  // Each of these is visible on a page, so the release build must not pass while it is there.
+  it.each(['notes.drafts', 'notes.sample-article', 'site.interactions'])('blocks a release on %s', (id) => {
+    expect(blocking(register).map((i) => i.id)).toContain(id);
+  });
 });

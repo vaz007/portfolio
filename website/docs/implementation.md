@@ -34,6 +34,20 @@ Done:
 - Content status register and release gate.
 - Puzzles validated against `chess.js`.
 
+## Phase 3: homepage and static layouts
+
+Done:
+
+- Sticky bar with progress and current section, skip link, popover menu on phones.
+- All homepage sections, the IndyLaw case study (`/work/indylaw`) and the notes page (`/notes`).
+- Text and links render without JavaScript.
+
+Visual comparison (Chromium, reduced motion) was by page and section height, plus side-by-side screenshots of selected sections. It was not a pixel diff.
+
+These are static until Phase 4: showcase tabs, case study diagram selection and "Follow a question", ranking slider, skill selection and connectors, journey map selection and camera, goal replay, chess, racing line, note filtering, scroll entrances. Some copy already invites interaction ("Choose a role or a point on the map", "Select any component", "Choose any term"), so Phase 3 must not be published on its own.
+
+The notes page shows the sample article and draft markers in every build. The release gate blocks on both, and on `site.interactions` until Phase 4 is done.
+
 ## Decisions and deviations
 
 | Item                                                                       | Reason                                                                          |
@@ -45,10 +59,13 @@ Done:
 | `postcss.config.mjs`: export is named                                      | Lint                                                                            |
 | `turbopack.root` set                                                       | Next was reading a lockfile above the project                                   |
 | Central content register instead of status fields inside each content file | Supplied content modules stay unchanged                                         |
+| Hero stacked from 901px to 1199px                                          | Approved decision 1                                                             |
+| Note subjects shown as a list, not buttons                                 | No control is offered until filtering works                                     |
 | `domMax` kept for Motion                                                   | Revisit with the page transition in Phase 4                                     |
 
 ## Known gaps
 
-- Test coverage is below the 80% target. The canvas renderer and several supplied modules (`skill-links`, `pipeline`, `motion`) have no direct tests yet; they arrive with their features in Phase 4.
-- Browser tests run in Chromium only, and against the placeholder homepage. The axe and overflow results say nothing about the finished pages.
-- No visual comparison or performance measurement yet.
+- Test coverage was about 50% when last measured (Phase 2), below the 80% target.
+- The case study and notes browser tests were written alongside the pages and were never seen to fail.
+- Browser tests run in Chromium only. Automated axe checks do not establish WCAG compliance.
+- No performance measurement yet.

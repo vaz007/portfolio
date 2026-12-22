@@ -41,6 +41,9 @@ export const register: readonly ContentItem[] = [
     ['architecture.emb', 'Embedding model and dimensions'],
     ['architecture.idx', 'Index storage design'],
     ['architecture.inf', 'Cloud, queues, caching, observability'],
+    ['notes.drafts', 'Working title and target date for each draft, or remove the markers'],
+    ['notes.sample-article', 'Write the sample article on /notes, or remove it'],
+    ['site.interactions', 'Phase 4: page copy invites interactions that are not built yet'],
   ]),
   ...items('unverified', [
     ['verify.indylaw-title', '"Technical co-founder" (indylaw.in says Founder and CEO)'],

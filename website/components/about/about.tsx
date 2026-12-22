@@ -1,0 +1,30 @@
+import { about } from '@/content/home';
+
+export function About() {
+  return (
+    <section
+      id="about"
+      className="gutter grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] items-end gap-x-20 gap-y-14 pt-19 pb-23 max-tablet:gap-y-11 max-tablet:pt-18 max-tablet:pb-20"
+    >
+      <div className="bg-slot-ivory text-slate-deep flex aspect-4/5 w-[74%] items-end p-5 text-[14px] grayscale max-tablet:w-[82%]">
+        {about.portrait}
+      </div>
+      <div className="flex flex-col gap-[34px]">
+        <h2 className="text-statement font-serif tracking-[-0.01em] text-pretty">{about.statement}</h2>
+        <div>
+          {about.rows.map(([title, body]) => (
+            <div
+              key={title}
+              className="border-rule-ivory first:border-graphite flex flex-wrap gap-x-7 gap-y-0.5 border-t py-[13px]"
+            >
+              <h3 className="font-display flex-[0_0_196px] text-[18px] leading-normal font-medium max-tablet:basis-full">
+                {title}
+              </h3>
+              <p className="flex-[1_1_280px] text-[16px] leading-normal">{body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
