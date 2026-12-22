@@ -1,3 +1,5 @@
+import { resolveSiteUrl } from '../lib/content/release';
+
 /** Public identity and links. An entry left undefined is not rendered anywhere. */
 export const profile: {
   name: string;
@@ -28,4 +30,4 @@ export const profile: {
 };
 
 /** Set at build time once the domain is known. Sitemap and canonical URLs depend on it. */
-export const siteUrl: string | undefined = process.env.NEXT_PUBLIC_SITE_URL || undefined;
+export const siteUrl = resolveSiteUrl(process.env);

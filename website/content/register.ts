@@ -8,18 +8,14 @@ const items = (status: ContentStatus, entries: [id: string, label: string][], re
   entries.map(([id, label]) => ({ id, label, status, required }));
 
 export const register: readonly ContentItem[] = [
-  ...items('pending', [
-    ['asset.portrait', 'Portrait, 4:5, at least 1400x1750'],
-    ['asset.travel', 'Travel photograph, 6:5, at least 1600 wide'],
-    ['asset.social-image', 'Open Graph image, 1200x630'],
-    ['asset.favicon', 'Favicon'],
-    ['site.domain', 'Production domain, set as NEXT_PUBLIC_SITE_URL'],
-  ]),
   ...items('unverified', [['verify.indylaw-figures', 'IndyLaw historical scale figures: check before release']]),
-  // These are left off the page until supplied, so they do not block a release.
+  // These are left off a release until supplied, so they do not block one.
   ...items(
     'pending',
     [
+      ['asset.portrait', 'Portrait, 4:5, at least 1400x1750'],
+      ['asset.travel', 'Travel photograph, 6:5, at least 1600 wide'],
+      ['site.domain', 'Custom domain, set as NEXT_PUBLIC_SITE_URL'],
       ['asset.resume', 'Public-safe résumé PDF'],
       ['asset.screens', 'IndyLaw screens at double density'],
       ['contact.github', 'GitHub URL'],

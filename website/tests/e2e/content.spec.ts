@@ -137,3 +137,15 @@ test('every example link lands on a section that exists', async ({ request }) =>
     if (anchor) expect(await response.text(), href).toContain(`id="${anchor}"`);
   }
 });
+
+test('serves a favicon and a social sharing image', async ({ page, request }) => {
+  await page.goto('/');
+  for (const selector of ['link[rel="icon"]', 'meta[property="og:image"]']) {
+    const tag = page.locator(selector).first();
+    const value = (await tag.getAttribute('href')) ?? (await tag.getAttribute('content'));
+    const { pathname, search } = new URL(value!, page.url());
+    const response = await request.get(pathname + search);
+    expect(response.status(), selector).toBe(200);
+    expect(response.headers()['content-type'], selector).toMatch(/^image\//);
+  }
+});
