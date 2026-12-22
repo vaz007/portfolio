@@ -8,7 +8,8 @@ const items = (status: ContentStatus, entries: [id: string, label: string][], re
   entries.map(([id, label]) => ({ id, label, status, required }));
 
 export const register: readonly ContentItem[] = [
-  ...items('unverified', [['verify.indylaw-figures', 'IndyLaw historical scale figures: check before release']]),
+  // Approved by Ankur, December 2026.
+  ...items('ready', [['verify.indylaw-figures', 'IndyLaw historical scale figures']]),
   // These are left off a release until supplied, so they do not block one.
   ...items(
     'pending',

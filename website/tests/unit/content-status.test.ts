@@ -37,8 +37,8 @@ describe('content register', () => {
     expect(byId.size).toBe(register.length);
   });
 
-  // Visible on the case study, and not to be released until the owner has checked them.
-  it('blocks a release until the historical figures are checked', () => {
-    expect(blocking(register).map((i) => i.id)).toContain('verify.indylaw-figures');
+  // Visible on the case study, and released only because the owner checked them.
+  it('records the historical figures as checked by the owner', () => {
+    expect(register.find((i) => i.id === 'verify.indylaw-figures')?.status).toBe('ready');
   });
 });

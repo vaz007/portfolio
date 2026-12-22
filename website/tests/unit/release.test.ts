@@ -23,7 +23,7 @@ describe('site address', () => {
 });
 
 describe('content register', () => {
-  it('blocks a release only on what the owner still has to check', () => {
-    expect(blocking(register).map((item) => item.id)).toEqual(['verify.indylaw-figures']);
+  it('has nothing left blocking a release', () => {
+    expect(blocking(register)).toEqual([]);
   });
 });
