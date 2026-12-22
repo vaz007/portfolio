@@ -1,3 +1,4 @@
+import { BookingLink } from '@/components/contact/booking-link';
 import { external } from '@/lib/content/external';
 import { contact } from '@/content/home';
 import { profile } from '@/content/profile';
@@ -20,9 +21,15 @@ export function Contact() {
           <div key={channel.label} id={channel.id} className="flex scroll-mt-75 flex-col items-start gap-1.5">
             <dt>{channel.label}</dt>
             <dd className="max-w-full">
-              <a className="ln break-all" href={channel.href} {...external(channel.href)}>
-                {channel.text}
-              </a>
+              {channel.href === profile.booking ? (
+                <BookingLink className="ln" href={channel.href}>
+                  {channel.text}
+                </BookingLink>
+              ) : (
+                <a className="ln break-all" href={channel.href} {...external(channel.href)}>
+                  {channel.text}
+                </a>
+              )}
             </dd>
           </div>
         ))}

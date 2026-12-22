@@ -103,6 +103,7 @@
 }
 @layer base {
   html { background: var(--color-ivory); color: var(--color-graphite); }
+  html:has(dialog[open]) { overflow: hidden; }
   body { font-family: var(--font-sans); font-size: var(--text-body); line-height: 1.6; }
   section, footer { scroll-margin-top: var(--bar-height); }
   :focus-visible { outline: 2px solid var(--color-copper); outline-offset: 4px; }

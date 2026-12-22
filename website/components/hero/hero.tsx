@@ -1,3 +1,4 @@
+import { BookingLink } from '@/components/contact/booking-link';
 import { external } from '@/lib/content/external';
 import { hero } from '@/content/home';
 import { profile } from '@/content/profile';
@@ -68,6 +69,11 @@ export function Hero() {
           <a className="ln" href={`mailto:${profile.email}`}>
             Email
           </a>
+          {profile.booking && (
+            <BookingLink className="ln" href={profile.booking}>
+              Book a call
+            </BookingLink>
+          )}
         </div>
       </div>
       <div

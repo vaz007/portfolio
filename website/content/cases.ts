@@ -111,7 +111,7 @@ export const cases: CaseStudy[] = [
     title: 'Agent orchestration for financial intelligence',
     summary:
       'A model-agnostic agent harness, a finance GPT and an AI stock screener, built so complex market information is easier to find and understand.',
-    role: 'Team Lead, Artificial Intelligence / Technical Lead',
+    role: 'Team Lead, AI',
     period: 'Mar 2026 – Present',
     place: 'Mumbai, India',
     sections: [

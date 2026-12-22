@@ -18,7 +18,7 @@ export const stops: Stop[] = [
   {
     id: 'moneycontrol',
     org: 'Moneycontrol, Network18',
-    title: 'Team Lead, Artificial Intelligence / Technical Lead',
+    title: 'Team Lead, AI',
     dates: 'Mar 2026 – Present',
     place: 'Mumbai, India',
     camera: 'wide',

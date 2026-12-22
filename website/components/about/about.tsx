@@ -14,7 +14,7 @@ export function About() {
         width={1122}
         height={1402}
         sizes="(max-width: 640px) 82vw, (max-width: 900px) 74vw, 36vw"
-        className="aspect-4/5 h-auto w-[74%] object-cover max-tablet:w-[82%]"
+        className="aspect-4/5 h-auto w-[74%] self-start object-cover max-tablet:w-[82%]"
       />
       <div className="flex flex-col gap-[34px]">
         <h2 className="text-statement font-serif tracking-[-0.01em] text-pretty">{about.statement}</h2>
