@@ -92,7 +92,8 @@ export function IndyLawShowcase() {
                 src={screen.src}
                 alt={screen.alt}
                 fill
-                unoptimized
+                sizes="(max-width: 640px) 150vw, 70vw"
+                quality={90}
                 aria-hidden={index !== tab}
                 className={`ease-wipe object-cover object-left-top transition-[clip-path] duration-500 motion-reduce:transition-none ${
                   index <= tab ? '[clip-path:inset(0)]' : '[clip-path:inset(0_0_0_100%)]'

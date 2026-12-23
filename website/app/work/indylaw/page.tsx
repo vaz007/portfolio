@@ -29,6 +29,8 @@ const links = [
 
 const tools = ['Case database', 'Web search', 'Word documents', 'Notes', 'Email', 'Calendar', 'Matter tracker'];
 const TOOL_INDENT_PERCENT = 7;
+/** Screenshots carry small text, which the default quality blurs. */
+const SCREEN_QUALITY = 90;
 
 const heading = 'font-display text-subsection font-medium';
 const bigHeading = 'font-display text-section font-medium';
@@ -72,10 +74,12 @@ export default function CaseStudyPage() {
           <Image
             src={indylaw.screen.src}
             alt="IndyLaw research desk: an answer on the left, the judgment it cites on the right"
-            width={1306}
-            height={724}
-            unoptimized
-            priority
+            width={1213}
+            height={657}
+            sizes="88vw"
+            quality={SCREEN_QUALITY}
+            loading="eager"
+            fetchPriority="high"
             className="rounded-screen-large relative z-2 mt-16 -mb-55 ml-auto h-auto w-[88%]"
           />
         </section>
@@ -164,7 +168,8 @@ export default function CaseStudyPage() {
                 alt="IndyLaw canvas with three linked notes"
                 width={1306}
                 height={724}
-                unoptimized
+                sizes="(max-width: 900px) 100vw, 62vw"
+                quality={SCREEN_QUALITY}
                 className="rounded-screen h-auto w-full"
               />
               <figcaption className="text-paper-dim mt-4">
@@ -177,7 +182,8 @@ export default function CaseStudyPage() {
                   src="/images/indylaw-drafting.png"
                   alt="IndyLaw drafting workspace"
                   fill
-                  unoptimized
+                  sizes="(max-width: 900px) 220vw, 75vw"
+                  quality={SCREEN_QUALITY}
                   className="object-cover object-[54%_top]"
                 />
               </div>
@@ -191,7 +197,8 @@ export default function CaseStudyPage() {
                 alt="IndyLaw projects dashboard"
                 width={1306}
                 height={724}
-                unoptimized
+                sizes="(max-width: 640px) 100vw, 66vw"
+                quality={SCREEN_QUALITY}
                 className="rounded-screen h-auto w-full"
               />
               <figcaption className="text-paper-dim mt-4">

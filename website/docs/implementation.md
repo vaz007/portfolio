@@ -70,3 +70,21 @@ Sticky bar, progress and section tracking, all homepage sections, the IndyLaw ca
 - No performance measurement (LCP, INP, CLS) yet.
 - The pages with new content no longer match the handoff reference screenshots, which show the placeholder copy.
 - IndyLaw screenshots are about 1300px wide and look soft on high-density screens; they need recapturing at 2600px.
+
+## Performance (Phase 0, December 2026)
+
+The IndyLaw screenshots were sent as full PNGs to every screen size. They now go through the Next.js image
+optimiser at quality 90 with real `sizes`; the case study hero loads eagerly at high priority.
+`tests/e2e/performance.spec.ts` guards this.
+
+Lighthouse 12 mobile, median of three, release build behind a local HTTP/2 proxy:
+
+| Page            | Score before → after | LCP before → after | Transfer before → after |
+| --------------- | -------------------- | ------------------ | ----------------------- |
+| `/`             | 99 → 99              | 2.26 s → 2.26 s    | 826 KB → 422 KB         |
+| `/work/indylaw` | 92 → 98              | 3.43 s → 2.41 s    | 812 KB → 354 KB         |
+| `/work`         | 99 → 99              | 2.18 s → 2.18 s    | 316 KB → 316 KB         |
+| `/notes`        | 99 → 99              | 2.18 s → 2.19 s    | 306 KB → 306 KB         |
+
+CLS is 0 and JavaScript size is unchanged. Production `/work/indylaw` measured 5.7 s before this change, higher
+than the local figure, so confirm on a deployment.
